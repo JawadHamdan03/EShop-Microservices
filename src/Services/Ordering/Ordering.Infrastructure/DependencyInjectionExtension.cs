@@ -11,7 +11,7 @@ public static class DependencyInjectionExtension
     {
         services.AddDbContext<ApplicationDbContext>(options =>
         {
-            options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+            options.UseSqlServer(configuration.GetConnectionString("Database"));
         });
         return services;
     }
