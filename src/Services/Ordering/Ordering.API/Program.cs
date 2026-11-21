@@ -25,6 +25,7 @@ app.UseHttpsRedirection();
 if (app.Environment.IsDevelopment())
 {
     await app.InitiliseDatabaseAsync();
+    
 }
 
 app.Run();
