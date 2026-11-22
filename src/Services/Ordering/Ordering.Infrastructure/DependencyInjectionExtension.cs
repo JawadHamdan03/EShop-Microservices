@@ -12,8 +12,8 @@ public static class DependencyInjectionExtension
     {
         services.AddDbContext<ApplicationDbContext>(options =>
         {
-            options.UseSqlServer(configuration.GetConnectionString("Database"));
             options.AddInterceptors(new AuditableEntityInterceptor());
+            options.UseSqlServer(configuration.GetConnectionString("Database"));
         });
         return services;
     }
