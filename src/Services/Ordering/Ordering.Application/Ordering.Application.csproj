@@ -12,10 +12,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Data\" />
-      <Folder Include="Orders\Commands\" />
-      <Folder Include="Orders\EventHandler\" />
       <Folder Include="Orders\Queries\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
     </ItemGroup>
 
 </Project>
