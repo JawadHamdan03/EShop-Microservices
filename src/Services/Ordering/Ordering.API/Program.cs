@@ -22,6 +22,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseApiService();
 if (app.Environment.IsDevelopment())
 {
     await app.InitiliseDatabaseAsync();
