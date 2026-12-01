@@ -8,7 +8,7 @@ using Ordering.Application.Orders.Commands.CreateOrder;
 
 namespace Ordering.API.Endpoints;
 
-public sealed record CreateOrderRequest(OrderDto OrderDto);
+public sealed record CreateOrderRequest(OrderDto Order);
 
 public sealed record CreateOrderResponse(Guid Id);
 
@@ -16,7 +16,7 @@ public class CreateOrder : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/orders", async(ISender sender,CreateOrderRequest request ) =>
+        app.MapPost("/orders", async(ISender sender,CreateOrderRequest request ) =>
         {
             var command = request.Adapt<CreateOrderCommand>();
             var res = await sender.Send(command);

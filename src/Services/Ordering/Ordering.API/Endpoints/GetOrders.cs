@@ -2,6 +2,7 @@
 using Carter;
 using Mapster;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Ordering.Application.Dtos;
 using Ordering.Application.Orders.Queries.GetOrders;
 
@@ -13,7 +14,7 @@ public class GetOrders : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/orders", async ([AsParameters] PaginationRequest request, ISender sender) =>
+        app.MapGet("/orders", async ([AsParameters] PaginationRequest request,[FromServices]ISender sender) =>
             {
                 var result = await sender.Send(new GetOrdersQuery(request));
 

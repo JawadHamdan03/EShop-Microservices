@@ -1,6 +1,7 @@
 ﻿using Carter;
 using Mapster;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using Ordering.Application.Dtos;
 using Ordering.Application.Orders.Queries.GetOrderByNameQuery;
 
@@ -13,7 +14,7 @@ public class GetOrdersByName : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/orders/{orderName}", async (string orderName, ISender sender) =>
+        app.MapGet("/orders/{orderName}", async (string orderName, [FromServices]ISender sender) =>
             {
                 var result = await sender.Send(new GetOrdersByNameQuery(orderName));
 
